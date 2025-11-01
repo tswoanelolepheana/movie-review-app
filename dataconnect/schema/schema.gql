@@ -1,0 +1,45 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+}
+
+type MovieProject @table {
+  user: User!
+  title: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  description: String
+  thumbnailUrl: String
+}
+
+type MediaAsset @table {
+  user: User!
+  assetType: String!
+  fileUrl: String!
+  createdAt: Timestamp!
+  duration: Int
+  originalFilename: String
+}
+
+type ProjectScene @table {
+  movieProject: MovieProject!
+  mediaAsset: MediaAsset
+  position: Int!
+  sceneType: String!
+  createdAt: Timestamp!
+  startTime: Int
+  endTime: Int
+  textOverlay: String
+  audioVolume: Float
+}
+
+type ExportedMovie @table {
+  movieProject: MovieProject!
+  exportUrl: String!
+  status: String!
+  createdAt: Timestamp!
+  quality: String
+  shareableLink: String
+}

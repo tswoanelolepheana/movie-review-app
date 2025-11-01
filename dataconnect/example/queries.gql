@@ -1,0 +1,57 @@
+mutation CreateNewMovieProject($title: String!, $userId: UUID!, $description: String, $thumbnailUrl: String) @auth(level: USER) {
+  movieProject_insert(data: {
+    title: $title,
+    userId: $userId,
+    description: $description,
+    thumbnailUrl: $thumbnailUrl
+  })
+}
+
+query GetMovieProject($id: UUID!) @auth(level: USER) {
+  movieProject(id: $id) {
+    id
+    title
+    description
+    thumbnailUrl
+    createdAt
+    updatedAt
+    user {
+      id
+      displayName
+      email
+      photoUrl
+    }
+    projectScenes_on_movieProject {
+      id
+      sceneType
+      startTime
+      endTime
+      textOverlay
+      audioVolume
+    }
+  }
+}
+
+mutation AddProjectScene($movieProjectId: UUID!, $sceneType: String!, $position: Int!, $startTime: Int, $endTime: Int, $textOverlay: String, $audioVolume: Float, $mediaAssetId: UUID) @auth(level: USER) {
+  projectScene_insert(data: {
+    movieProjectId: $movieProjectId,
+    sceneType: $sceneType,
+    position: $position,
+    startTime: $startTime,
+    endTime: $endTime,
+    textOverlay: $textOverlay,
+    audioVolume: $audioVolume,
+    mediaAssetId: $mediaAssetId
+  })
+}
+
+query ListMediaAssetsForUser($userId: UUID!) @auth(level: USER) {
+  mediaAssets(where: {userId: {eq: $userId}}) {
+    id
+    assetType
+    fileUrl
+    originalFilename
+    duration
+    createdAt
+  }
+}

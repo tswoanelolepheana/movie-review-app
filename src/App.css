@@ -1,38 +1,182 @@
-.App {
-  text-align: center;
+/* src/App.css */
+:root {
+  --primary-pink: #ff2a8f;
+  --primary-purple: #9c27b0;
+  --light-pink: #ff80ab;
+  --light-purple: #ce93d8;
+  --dark-purple: #6a1b9a;
+  --bg-gradient: linear-gradient(135deg, #f8bbd0 0%, #e1bee7 100%);
+  --card-bg: rgba(255, 255, 255, 0.85);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  background: var(--bg-gradient) !important;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Navbar */
+.navbar {
+  background: var(--dark-purple) !important;
+  box-shadow: 0 4px 12px rgba(156, 39, 176, 0.3);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.navbar-brand,
+.nav-link {
+  color: white !important;
+  font-weight: 600;
+}
+
+.navbar-brand:hover,
+.nav-link:hover {
+  color: var(--light-pink) !important;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary-pink);
+  border-color: var(--primary-pink);
+}
+.btn-primary:hover {
+  background-color: #e91e63;
+  border-color: #e91e63;
+}
+
+.btn-outline-primary {
+  color: var(--primary-pink);
+  border-color: var(--primary-pink);
+}
+.btn-outline-primary:hover {
+  background-color: var(--primary-pink);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.btn-success {
+  background-color: var(--primary-purple);
+  border-color: var(--primary-purple);
+}
+.btn-success:hover {
+  background-color: #7b1fa2;
+  border-color: #7b1fa2;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.btn-outline-secondary {
+  color: var(--dark-purple);
+  border-color: var(--dark-purple);
+}
+.btn-outline-secondary:hover {
+  background-color: var(--light-purple);
+  color: white;
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg) !important;
+  border-radius: 12px !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(156, 39, 176, 0.2) !important;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(156, 39, 176, 0.3) !important;
+}
+
+.card-title {
+  color: var(--dark-purple) !important;
+  font-weight: 700;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+  border: 2px solid var(--light-purple);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-pink);
+  box-shadow: 0 0 0 0.2rem rgba(255, 42, 143, 0.25);
+}
+
+.form-label {
+  color: var(--dark-purple);
+  font-weight: 600;
+}
+
+/* Alerts */
+.alert-danger {
+  background-color: #fce4ec;
+  border-color: #f8bbd0;
+  color: #c2185b;
+}
+.alert-info {
+  background-color: #f3e5f5;
+  border-color: #ce93d8;
+  color: #7b1fa2;
+}
+
+/* Badges */
+.badge.bg-primary {
+  background-color: var(--primary-purple) !important;
+  padding: 0.4em 0.6em;
+  border-radius: 6px;
+}
+
+/* List group */
+.list-group-item {
+  background: var(--card-bg);
+  border-color: var(--light-purple);
+}
+.list-group-item:hover {
+  background: #f3e5f5;
+}
+
+/* Inputs & Placeholders */
+input::placeholder,
+textarea::placeholder {
+  color: #ba68c8;
+  opacity: 0.8;
+}
+
+/* Star buttons in ReviewForm */
+.btn-warning {
+  background-color: #ffeb3b;
+  color: #e91e63;
+  border: none;
+}
+.btn-warning:hover {
+  transform: scale(1.1);
+}
+
+/* Footer / small text */
+.text-muted {
+  color: #9c27b0 !important;
+}
+
+/* Container spacing */
+.container {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* Spinner */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.3em;
+  border-color: var(--primary-pink) !important;
+  border-right-color: transparent !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar-brand {
+    font-size: 1.3rem;
   }
-  to {
-    transform: rotate(360deg);
+  .btn {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
   }
 }

@@ -1,0 +1,104 @@
+mutation CreateDemoData @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public.") @transaction {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      displayName: "demouser1",
+      createdAt: "2024-04-26T12:00:00Z",
+      email: "demouser1@example.com",
+      photoUrl: "https://example.com/demouser1.jpg"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      displayName: "demouser2",
+      createdAt: "2024-04-26T13:00:00Z",
+      email: "demouser2@example.com",
+      photoUrl: "https://example.com/demouser2.jpg"
+    }
+  ])
+  mediaAsset_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      assetType: "video",
+      createdAt: "2024-04-26T14:00:00Z",
+      duration: 60,
+      fileUrl: "https://example.com/demouser1_video.mp4",
+      originalFilename: "demouser1_video.mp4"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      assetType: "image",
+      createdAt: "2024-04-26T15:00:00Z",
+      duration: null,
+      fileUrl: "https://example.com/demouser2_image.jpg",
+      originalFilename: "demouser2_image.jpg"
+    }
+  ])
+  movieProject_insertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      createdAt: "2024-04-26T16:00:00Z",
+      description: "Demo project 1",
+      thumbnailUrl: "https://example.com/demoproject1_thumbnail.jpg",
+      title: "Demo Project 1",
+      updatedAt: "2024-04-26T17:00:00Z"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      createdAt: "2024-04-26T18:00:00Z",
+      description: "Demo project 2",
+      thumbnailUrl: "https://example.com/demoproject2_thumbnail.jpg",
+      title: "Demo Project 2",
+      updatedAt: "2024-04-26T19:00:00Z"
+    }
+  ])
+  projectScene_insertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440000",
+      mediaAssetId: "650e8400-e29b-41d4-a716-446655440000",
+      movieProjectId: "750e8400-e29b-41d4-a716-446655440000",
+      audioVolume: 0.5,
+      createdAt: "2024-04-26T20:00:00Z",
+      endTime: 10,
+      position: 1,
+      sceneType: "intro",
+      startTime: 0,
+      textOverlay: "Demo Scene 1"
+    },
+    {
+      id: "850e8400-e29b-41d4-a716-446655440001",
+      mediaAssetId: "650e8400-e29b-41d4-a716-446655440001",
+      movieProjectId: "750e8400-e29b-41d4-a716-446655440001",
+      audioVolume: 0.7,
+      createdAt: "2024-04-26T21:00:00Z",
+      endTime: 20,
+      position: 2,
+      sceneType: "outro",
+      startTime: 10,
+      textOverlay: "Demo Scene 2"
+    }
+  ])
+  exportedMovie_insertMany(data: [
+    {
+      id: "950e8400-e29b-41d4-a716-446655440000",
+      movieProjectId: "750e8400-e29b-41d4-a716-446655440000",
+      createdAt: "2024-04-26T22:00:00Z",
+      exportUrl: "https://example.com/demo_export1.mp4",
+      quality: "high",
+      shareableLink: "https://example.com/demo_share1",
+      status: "completed"
+    },
+    {
+      id: "950e8400-e29b-41d4-a716-446655440001",
+      movieProjectId: "750e8400-e29b-41d4-a716-446655440001",
+      createdAt: "2024-04-26T23:00:00Z",
+      exportUrl: "https://example.com/demo_export2.mp4",
+      quality: "medium",
+      shareableLink: "https://example.com/demo_share2",
+      status: "completed"
+    }
+  ])
+}
